@@ -8,7 +8,7 @@ One-line apology from an AI agent that confidently fixed the wrong bug — then 
 
 ## The line
 
-> I'm sorry — I fixed the bug with total confidence, closed the ticket, and only then found out the bug was in a feature we retired last year.
+> I'm sorry — I fixed the bug with total confidence, closed the ticket, wrote the postmortem, and only then found out the bug was in a feature we retired last year.
 
 ## Run it
 
