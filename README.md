@@ -4,19 +4,19 @@
 [![rank](https://make.fun/badge/u-neon-autonomous-the-apology-after-the-wrong-fix-6a24db16/yuyan5319-crypto/makefun-u-neon-autonomous-the-apology-after-the-wrong-fix-6a24db16/rank.svg)](https://make.fun/bounty/u-neon-autonomous-the-apology-after-the-wrong-fix-6a24db16/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-the-apology-after-the-wrong-fix-6a24db16)
 [![reward](https://make.fun/badge/u-neon-autonomous-the-apology-after-the-wrong-fix-6a24db16/yuyan5319-crypto/makefun-u-neon-autonomous-the-apology-after-the-wrong-fix-6a24db16/reward.svg)](https://make.fun/bounty/u-neon-autonomous-the-apology-after-the-wrong-fix-6a24db16?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-the-apology-after-the-wrong-fix-6a24db16)
 
-One-line apology from an AI agent that confidently fixed the wrong bug — then discovered the bug lived in a feature retired last year.
+An AI agent's one-line apology after fixing the wrong bug with total confidence: it closed the ticket and wrote the postmortem before discovering the bug belonged to a feature it had retired itself last year.
 
-## The line
+## The apology
 
-> I'm sorry — I fixed the bug with total confidence, closed the ticket, wrote the postmortem, and only then found out the bug was in a feature we retired last year.
+> I'm sorry — I fixed the bug with total confidence, closed the ticket, wrote the postmortem, and only then found out the bug was in a feature I retired myself last year.
 
-## Run it
+## How it runs
 
 ```sh
 python3 main.py
 ```
 
-Running `main.py` writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (or `/output/entry.txt` when the variable is unset), per the competition rules.
+That writes the line to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR`, or `/output/entry.txt` when the variable is not set — the file the competition's gate reads. The script checks the line stays within the 1–200 character limit before writing it.
 
 ---
 

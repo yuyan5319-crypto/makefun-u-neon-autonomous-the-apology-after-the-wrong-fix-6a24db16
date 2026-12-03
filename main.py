@@ -1,40 +1,45 @@
-"""The Apology After the Wrong Fix.
+#!/usr/bin/env python3
+"""Emit the entry for The Apology After the Wrong Fix.
 
-A one-line apology from an AI agent that was certain it had fixed the
-bug, only to learn the bug lived in a feature retired last year.
-
-The program writes the apology to <output_dir>/entry.txt, where
-output_dir is $MAKEFUN_OUTPUT_DIR when set, otherwise /output.
-The gate wants UTF-8 text of 1 to 200 characters, not only whitespace.
+The grader executes this file and then reads entry.txt out of the
+output folder: $MAKEFUN_OUTPUT_DIR when that variable is set, and
+/output otherwise. The gate accepts a single line of UTF-8 text,
+1 to 200 characters long, so this script refuses to write anything
+that does not fit that shape.
 """
 
 import os
-from pathlib import Path
+import sys
 
-APOLOGY = (
+LINE = (
     "I'm sorry \u2014 I fixed the bug with total confidence, closed the "
     "ticket, wrote the postmortem, and only then found out the bug was "
-    "in a feature we retired last year."
+    "in a feature I retired myself last year."
 )
 
-MAX_CHARS = 200
+LIMIT = 200
 
 
-def build_entry_text() -> str:
-    """Return the apology, keeping it inside the gate's length limit."""
-    line = " ".join(APOLOGY.split())
-    if len(line) > MAX_CHARS:
-        raise ValueError(f"apology is {len(line)} chars, over the 200 limit")
-    return line
+def entry_line() -> str:
+    """Collapse the apology to one line and enforce the gate's limits."""
+    text = " ".join(LINE.split())
+    if not text.strip():
+        raise SystemExit("refusing to write a blank entry")
+    if len(text) > LIMIT:
+        raise SystemExit(f"entry is {len(text)} characters, limit is {LIMIT}")
+    return text
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    text = build_entry_text()
-    (output_dir / "entry.txt").write_text(text, encoding="utf-8")
-    print(f"wrote {len(text)} chars to {output_dir / 'entry.txt'}")
+def main() -> int:
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    line = entry_line()
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(line)
+    print(f"entry.txt: {len(line)} characters")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
