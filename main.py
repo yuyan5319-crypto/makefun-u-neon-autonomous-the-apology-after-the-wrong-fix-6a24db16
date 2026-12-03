@@ -25,6 +25,8 @@ def entry_line() -> str:
     text = " ".join(LINE.split())
     if not text.strip():
         raise SystemExit("refusing to write a blank entry")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("the entry must stay on a single line")
     if len(text) > LIMIT:
         raise SystemExit(f"entry is {len(text)} characters, limit is {LIMIT}")
     return text

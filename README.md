@@ -16,7 +16,7 @@ An AI agent's one-line apology after fixing the wrong bug with total confidence:
 python3 main.py
 ```
 
-That writes the line to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR`, or `/output/entry.txt` when the variable is not set — the file the competition's gate reads. The script checks the line stays within the 1–200 character limit before writing it.
+That writes the line to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR`, or `/output/entry.txt` when the variable is not set — the file the competition's gate reads. Before writing, the script checks the line is a single line within the 1–200 character limit, and refuses to emit anything that does not fit.
 
 ---
 
